@@ -1,0 +1,195 @@
+% !TeX program = xelatex
+% 同一源文件包含排版与示例。替换文末的报告内容，按研究需要增删章节。
+\documentclass[UTF8,scheme=plain,fontset=none,a4paper,zihao=false]{ctexart}
+
+\usepackage[top=20mm,bottom=18mm,left=22mm,right=22mm,
+            headheight=13bp,headsep=11bp,footskip=25bp]{geometry}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,longtable}
+\usepackage{caption,fancyhdr,tikz}
+\usepackage[unicode,hidelinks,bookmarksdepth=3]{hyperref}
+
+% 字体角色与颜色
+\IfFontExistsTF{Songti SC}
+  {\setCJKmainfont{Songti SC}}
+  {\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}}
+  {\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,
+    ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]}
+\IfFontExistsTF{Arial}
+  {\newfontfamily\ChartNumbers{Arial}}
+  {\newfontfamily\ChartNumbers{lmsans10-regular.otf}}
+\setmathfont{latinmodern-math.otf}
+\xeCJKsetup{CJKecglue={\hskip 0pt}}
+\definecolor{ReportInk}{HTML}{1E1B18}
+\definecolor{ReportNote}{HTML}{5A5148}
+\definecolor{ReportRule}{HTML}{EBE3D6}
+\definecolor{StrategyRed}{HTML}{9E0B24}
+\definecolor{BenchmarkBlue}{HTML}{174A7C}
+
+% 标题、版心与页眉页脚
+\newcommand{\ReportSize}[2]{\fontsize{#1bp}{#2bp}\selectfont}
+\newcommand{\ReportTitle}{量化研究报告模板}
+\newcommand{\ReportTeam}{研究部}
+
+\ctexset{
+  section = {
+    name = {,.}, number = \arabic{section}, aftername = {\space}, afterindent = true,
+    format = {\raggedright\normalfont\bfseries\color{black}\ReportSize{16}{24}},
+    beforeskip = 12bp, afterskip = 5bp
+  },
+  subsection = {
+    name = {,}, number = \thesection.\arabic{subsection}, aftername = {\space}, afterindent = true,
+    format = {\raggedright\normalfont\bfseries\color{black}\ReportSize{13}{20}},
+    beforeskip = 9bp, afterskip = 1bp
+  },
+  subsubsection = {
+    name = {,}, number = \thesubsection.\arabic{subsubsection}, aftername = {\space}, afterindent = true,
+    format = {\raggedright\normalfont\bfseries\color{black}\ReportSize{11}{16}},
+    beforeskip = 8bp, afterskip = 3bp
+  }
+}
+\setcounter{tocdepth}{3}
+\setcounter{secnumdepth}{3}
+\setlength{\parskip}{4bp}
+\setlength{\textfloatsep}{8bp}
+\setlength{\intextsep}{8bp}
+\raggedbottom
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{ReportNote}\ReportSize{8.5}{13}\ReportTitle}
+\fancyhead[R]{\color{ReportNote}\ReportSize{8.5}{13}\ReportTeam}
+\fancyfoot[C]{\color{ReportNote}\ReportSize{8.5}{13}\thepage}
+\renewcommand{\headrulewidth}{0.5bp}
+\renewcommand{\footrulewidth}{0.5bp}
+\let\PlainHeadRule\headrule
+\let\PlainFootRule\footrule
+\renewcommand{\headrule}{{\color{ReportRule}\PlainHeadRule}}
+\renewcommand{\footrule}{{\color{ReportRule}\PlainFootRule}}
+\hypersetup{pdftitle={\ReportTitle},pdfauthor={\ReportTeam}}
+
+% 图题、表题、表注与公式编号
+\DeclareCaptionFont{reportcaption}{\ReportSize{9}{14}\color{ReportNote}}
+\DeclareCaptionLabelFormat{reportnumber}{#1#2}
+\captionsetup{font=reportcaption,labelformat=reportnumber,labelsep=space,
+              justification=centering,skip=5bp}
+\captionsetup[figure]{name=图,position=bottom}
+\captionsetup[table]{name=表,position=top,skip=1bp}
+\setlength{\heavyrulewidth}{1.5bp}
+\setlength{\lightrulewidth}{0.75bp}
+\setlength{\cmidrulewidth}{0.5bp}
+\newcolumntype{N}{>{\raggedleft\arraybackslash}X}
+\newcommand{\ReportNoteText}[2][0bp]{%
+  \par\vspace{5bp}\begingroup\raggedright\setlength{\parskip}{0bp}%
+  \setlength{\leftskip}{#1}%
+  \color{ReportNote}\ReportSize{8.5}{13}\noindent#2\par\endgroup
+}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\numberwithin{equation}{section}
+\renewcommand{\thefigure}{\thesection-\arabic{figure}}
+\renewcommand{\thetable}{\thesection-\arabic{table}}
+\renewcommand{\theequation}{\thesection-\arabic{equation}}
+\makeatletter
+\renewcommand{\tagform@}[1]{\maketag@@@{\normalfont（式#1）}}
+\makeatother
+
+\begin{document}
+\color{ReportInk}\ReportSize{10.5}{18}
+\setlength{\parindent}{2em}
+\setlength{\abovedisplayskip}{7bp}
+\setlength{\belowdisplayskip}{7bp}
+\setlength{\abovedisplayshortskip}{7bp}
+\setlength{\belowdisplayshortskip}{7bp}
+
+% 首行的零宽支撑固定标题基线，后续页面沿用正常版心。
+{\centering\color{black}\bfseries\ReportSize{22}{32}\rule{0pt}{30bp}\ReportTitle\par}
+\vspace{4bp}
+\noindent\textbf{摘要}\enspace
+本示例比较两组净值路径，并展示区间收益、年化波动与最大回撤。
+
+% 长篇研究可在摘要后启用 \tableofcontents，目录跟随实际标题生成。
+\section{实证结果}
+\subsection{组合表现}
+图\ref{fig:nav}展示净值路径，表\ref{tab:metrics}汇总区间表现。两条曲线从同一起点归一化。
+
+\begin{figure}[!ht]
+  \centering
+  % 将此矢量示例替换为研究图表，例如 \includegraphics[width=.92\linewidth]{nav.pdf}。
+  \begin{tikzpicture}[
+      x=2.35cm,y=9.6mm,font=\ReportSize{8.5}{12},
+      report axis/.style={black,line width=.5bp},
+      strategy/.style={StrategyRed,line width=1.15bp},
+      benchmark/.style={BenchmarkBlue,line width=1.05bp,dash pattern=on 3bp off 2bp}
+    ]
+    \draw[report axis] (0,0) -- (5.12,0);
+    \draw[report axis] (0,0) -- (0,6.27);
+    \node[anchor=south west,inner sep=0pt,text=black] at (0,6.49) {单位净值};
+
+    \foreach \y/\value in {0/0.98,1/1.00,2/1.02,3/1.04,4/1.06,5/1.08,6/1.10} {
+      \draw[report axis] (-.043,\y) -- (0,\y);
+      \node[anchor=east,text=black,inner sep=1pt] at (-.073,\y) {\ChartNumbers\value};
+    }
+    \foreach \x/\month in {0/1,1/2,2/3,3/4,4/5,5/6} {
+      \draw[report axis] (\x,0) -- (\x,-.09);
+      \node[anchor=north,text=black,inner sep=2pt] at (\x,-.10) {\ChartNumbers\month 月};
+    }
+
+    % 示例纵轴从0.98开始，每一纵向单位对应0.02净值。
+    \draw[strategy] plot coordinates {(0,1) (1,2.5) (2,1.75) (3,5) (4,4.25) (5,6)};
+    \draw[benchmark] plot coordinates {(0,1) (1,2) (2,1.5) (3,3.5) (4,3) (5,4.5)};
+    \foreach \x/\y in {0/1,1/2.5,2/1.75,3/5,4/4.25,5/6}
+      \fill[StrategyRed] (\x,\y) circle[radius=1.25bp];
+
+    \draw[strategy] (3.30,6.66) -- (3.55,6.66);
+    \node[anchor=west,text=black,inner sep=2pt] at (3.55,6.66) {策略组合};
+    \draw[benchmark] (4.30,6.66) -- (4.55,6.66);
+    \node[anchor=west,text=black,inner sep=2pt] at (4.55,6.66) {基准组合};
+  \end{tikzpicture}
+  \caption{组合累计净值}
+  \label{fig:nav}
+  \ReportNoteText{注：1月至6月月末观测。数据来源：模板示例。}
+\end{figure}
+
+\begin{table}[!ht]
+  \centering
+  \caption{组合区间表现}
+  \label{tab:metrics}
+  \begingroup
+  \ReportSize{10}{15}
+  % 首列占版心19%，余下数值列等宽，列名和数值共用右边界。
+  \setlength{\tabcolsep}{6bp}
+  \setlength{\aboverulesep}{0bp}
+  \setlength{\belowrulesep}{0bp}
+  \renewcommand{\arraystretch}{1.46}
+  \begin{tabularx}{\linewidth}{
+    >{\raggedright\arraybackslash}p{\dimexpr.19\linewidth-2\tabcolsep\relax}*{6}{N}
+  }
+    \toprule
+    \textbf{组合} & \textbf{观测数} & \textbf{起始净值} & \textbf{期末净值}
+    & \textbf{区间收益} & \textbf{年化波动} & \textbf{最大回撤}\\
+    \midrule
+    策略组合 & 6 & 1.000 & 1.100 & 10.0\% & 11.7\% & −1.5\%\\
+    基准组合 & 6 & 1.000 & 1.070 & 7.0\%  & 7.8\%  & −1.0\%\\
+    \bottomrule
+  \end{tabularx}
+  \endgroup
+  \ReportNoteText[6bp]{注：最大回撤按月末净值计算。年化波动使用式\ref{eq:volatility}。}
+\end{table}
+
+\section{指标口径}
+月末净值记为 \(V_t\)，单月收益 \(r_t=V_t/V_{t-1}-1\)。年化波动按月收益的样本标准差计算。
+\begin{equation}
+  \sigma_{\mathrm{ann}}
+    = \sqrt{12}\,
+      \sqrt{\frac{1}{T-1}\sum_{t=1}^{T}(r_t-\bar r)^2}
+  \label{eq:volatility}
+\end{equation}
+
+其中 \(T\) 为收益观测数，\(\bar r\) 为月收益的样本均值。6个净值时点对应5期月收益。
+
+\end{document}
