@@ -10,7 +10,7 @@ PDF不是单独写作格式，而是最终固化交付容器。先判断源文�
 
 多格式同时交付时，默认规则如下：
 
-- 同时生成Word和PDF时，正式研究报告PDF默认从docx导出，docx保留为主源文件。本技能的PDF参考件同样从Word母版导出。维护母版后用Word重新导出，或复用 `assets/pdf-template/build_pdf_template.py`。
+- 同时生成Word和PDF时，正式研究报告PDF默认从docx导出，docx保留为主源文件。本技能的PDF参考件从Word母版生成。母版内置多级编号、题注和交叉引用，更新域后可从Word直接导出，或使用随附的单页PDF生成脚本 `assets/pdf-template/build_pdf_template.py`。
 - 同时生成HTML和PDF时，HTML是网页主版本，HTML PDF只作归档或打印快照。
 - 同时生成PPT和PDF时，PPT是演示主版本，PDF只作演示版冻结快照。
 - 用户明确要求LaTeX、TeX或指定TeX源文件时，以tex为主源。公式推导型PDF也可用TeX，按交付的编辑需求选定来源。
@@ -20,7 +20,7 @@ PDF不是单独写作格式，而是最终固化交付容器。先判断源文�
 
 默认复制[LaTeX母版](../assets/latex-template/standard-latex-template.tex)，[同名PDF](../assets/latex-template/standard-latex-template.pdf)为XeLaTeX编译预览。项目标题、摘要、章节与示例数据按实际研究替换，保留版式和自动编号规则。
 
-用XeLaTeX编译，直到目录、书签、图表及公式引用稳定。在模板维护时从母版重新编译同名PDF，并目视核对中文标题、公式编号、图表和分页。交付可编译文件时，附上实际引用的本地图表资源。
+用XeLaTeX编译，直到目录、书签、图表及公式引用稳定。随附LaTeX母版的策略曲线使用SERIES_MAIN #C8102E，基准曲线使用SERIES_BENCH #2A6FB0。两条曲线同时通过实线和虚线区分。在模板维护时从母版重新编译同名PDF，并目视核对中文标题、公式编号、图表和分页。交付可编译文件时，附上实际引用的本地图表资源。
 
 适用场景：
 
@@ -114,7 +114,7 @@ PPTX或PPT式HTML来源的PDF保持16:9，一张幻灯片对应一页。标题�
 - 不依赖接收方本地字体才能正常阅读。
 - PDF文字应可搜索、复制和选择。
 - TeX编译后检查字体是否嵌入，中文字体是否被替换，是否存在未确认的Type 3字体。
-- Word导出前确认编辑环境和导出环境字体一致，公式没有被转换为低清晰度图片。
+- Word母版的公式使用Cambria Math，导出时嵌入实际使用的字体或子集。核对公式、分数线、根号、变量和编号。预览生成脚本读取随附母版及已保存的域结果，使用python-docx和ReportLab，公式变量用Times New Roman斜体，运算符用Cambria Math。脚本只适用于随附的单页母版。缺少字体时可用REPORT_FONT_DIR指定本机的字体目录。
 - HTML打印前确认浏览器、字体、脚本和本地资源都能离线渲染。
 
 ## 图表和表格
